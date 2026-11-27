@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cafe_postgres
+    environment:
+      POSTGRES_DB: cafeteria_db
+      POSTGRES_USER: cafe_admin
+      POSTGRES_PASSWORD: cafe_password_2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
