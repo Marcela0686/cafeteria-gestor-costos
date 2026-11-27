@@ -33,3 +33,11 @@ Sistema web desarrollado con **Django 6** y **PostgreSQL 16** (contenedorizado c
    python -m venv venv
    # En Windows (PowerShell):
    .\venv\Scripts\Activate.ps1
+
+## Capturas de pantalla
+
+![Panel Operativo y Cotizador de Apertura](screenshots/dashboard.png)
+
+![Vista del Cotizador de Apertura](screenshots/cotizador.png)
+
+![Panel de Administración de Django](screenshots/admin.png)
