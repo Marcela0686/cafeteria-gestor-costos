@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import DetalleReceta, Insumo, MovimientoStock, ProductoMenu
+from .models import DetalleReceta, Insumo, MovimientoStock, ProductoMenu, RubroApertura
 
 
 class DetalleRecetaInline(admin.TabularInline):
@@ -42,3 +42,9 @@ class MovimientoStockAdmin(admin.ModelAdmin):
     list_display = ("fecha", "tipo", "insumo", "cantidad", "nota")
     list_filter = ("tipo", "fecha")
     search_fields = ("insumo__nombre", "nota")
+
+@admin.register(RubroApertura)
+class RubroAperturaAdmin(admin.ModelAdmin):
+    list_display = ("nombre", "categoria", "cantidad", "costo_unitario", "subtotal")
+    list_filter = ("categoria",)
+    search_fields = ("nombre", "notas")

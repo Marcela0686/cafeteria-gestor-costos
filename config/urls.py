@@ -16,9 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from inventario.views import dashboard
+from inventario.views import cotizador_apertura, dashboard
 
 urlpatterns = [
     path("", dashboard, name="dashboard"),
+    path("cotizador/", cotizador_apertura, name="cotizador_apertura"),
     path("admin/", admin.site.urls),
 ]

@@ -99,3 +99,25 @@ class MovimientoStock(models.Model):
             elif self.tipo in ("VENTA", "MERMA"):
                 self.insumo.stock_actual -= self.cantidad
             self.insumo.save(update_fields=["stock_actual"])
+
+
+class RubroApertura(models.Model):
+    CATEGORIAS = [
+        ("EQUIPO", "Equipo y Cafetería"),
+        ("MOBILIARIO", "Mobiliario y Barra"),
+        ("INSUMOS", "Stock Inicial de Apertura"),
+        ("OPERACION", "Permisos y Arranque"),
+    ]
+
+    nombre = models.CharField(max_length=140)
+    categoria = models.CharField(max_length=15, choices=CATEGORIAS, default="EQUIPO")
+    cantidad = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("1.00"))
+    costo_unitario = models.DecimalField(max_digits=10, decimal_places=2)
+    notas = models.CharField(max_length=255, blank=True)
+
+    def __str__(self):
+        return f"{self.nombre} ({self.get_categoria_display()})"
+
+    @property
+    def subtotal(self):
+        return (self.cantidad * self.costo_unitario).quantize(Decimal("0.01"))
